@@ -4,7 +4,8 @@ name: project-01
 # event >> trigger
 on:
   push:
-    branches: huguescodeur
+    branches:
+      - huguescodeur
 
 jobs:
   # name job
@@ -13,7 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     # steps
     steps:
-      - name: Welcome hello
-        run: echo "Script Python"
+      - name: Checkout source
+        uses: actions/checkout@v7
+      
+      - name: Setup python
+        uses: actions/setup-python@v7
+        with:
+            python-version: '3.13'
+      
+      - name: Run script
+        run: python ./scripts/hello.py
+
 
 
