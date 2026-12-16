@@ -1,20 +1,42 @@
-name: My First Workflow
+
+name: GitHub Actions Learning
 
 on:
   push:
     branches:
-      - huguescodeur
+      - main
+
+  workflow_dispatch:
+
+env:
+  APP_NAME: github-actions-learning
+  APP_ENV: development
 
 jobs:
-  hello:
+  information:
+    name: Display Environment Information
     runs-on: ubuntu-latest
-  
+
     steps:
-      - name: Display welcome message
-        run: echo "Welcome to Github Actions Learning!"
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Display current directory
-        run: pwd
+      - name: Display application information
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Environment: $APP_ENV"
 
-      - name: Display files
+      - name: Display runner information
+        run: |
+          echo "Operating system:"
+          uname -a
+
+          echo "Current directory:"
+          pwd
+
+      - name: Display repository files
         run: ls -la
+
+      - name: Display GitHub repository
+        run: |
+          echo "Repository: ${{ github.repository }}"
