@@ -4,7 +4,7 @@ name: GitHub Actions Learning
 on:
   push:
     branches:
-      - main
+      - huguescodeur
 
   workflow_dispatch:
 
