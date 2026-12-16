@@ -1,0 +1,19 @@
+# workflow name
+name: project-01
+
+# event >> trigger
+on:
+  push:
+    branches: huguescodeur
+
+jobs:
+  # name job
+  test-job:
+    # OS or platform
+    runs-on: ubuntu-latest
+    # steps
+    steps:
+      - name: Welcome hello
+        run: echo "Script Python"
+
+
